@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Averages &middot; London Climate</title>
+<meta name="description" content="London's average temperature over 50 years.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+</head><body>
+<header class="topbar">
+  <a class="brand" href="/">London&nbsp;Climate<span>· a 50-year reading</span></a>
+  <nav><a href="/">Overview</a><a href="/averages" class=on>Averages</a><a href="/extremes">Extremes</a><a href="/heatwaves">Heatwaves</a><a href="/method">Method</a></nav>
+</header>
+<main>
+
+<section class="wrap article">
+  <p class="kicker">Averages</p>
+  <h1>The baseline has lifted</h1>
+  <p>Every average-temperature measure rises significantly. London&rsquo;s annual mean climbs
+  <b>+0.40&deg;C per decade</b> (95% CI +0.29 to +0.52) &mdash;
+  about +2.0&deg;C across the fifty years on a linear fit, with the climb steepening after the late
+  1990s (a change-point sits near 1997). Single hot or cold years scatter widely; the ten-year
+  moving average removes that noise and climbs almost without pause.</p>
+  <figure class="fig"><img loading="lazy" alt="Annual mean temperature" src="/charts/01_annual_mean.png"><figcaption><b>Annual mean temperature</b> &mdash; Annual mean temperature with a 10-year moving average and linear trend.</figcaption></figure>
+  <p class="note">This +0.40&deg;C/decade is at the <b>upper end</b> of published London
+  figures (the Met Office central-UK rate is nearer +0.25&ndash;0.30&deg;C/decade). It reflects a single,
+  urban-influenced location calibrated to the Heathrow station &mdash; not the start year (the rate is a robust
+  +0.34 to +0.42&deg;C/decade for windows starting 1960&ndash;1990). Direction and significance are not in doubt;
+  the exact magnitude is a station-specific upper estimate.</p>
+  <h2>The underlying climb</h2>
+  <p>Strip out the seasons entirely with a 365-day moving average and the trend is unmistakable &mdash; and the
+  &ldquo;warming stripes&rdquo; render fifty years as a single glance from blue to red.</p>
+  <figure class="fig"><img loading="lazy" alt="365-day rolling mean" src="/charts/11_rolling_365.png"><figcaption><b>365-day rolling mean</b> &mdash; A 365-day moving average of daily mean temperature — the underlying climb once seasonality is filtered out.</figcaption></figure>
+  <figure class="fig wide"><img loading="lazy" alt="Warming stripes" src="/charts/12_warming_stripes.png"><figcaption><b>Warming stripes</b> &mdash; Ed-Hawkins-style stripes: each bar is one year's mean temperature (blue cool → red warm).</figcaption></figure>
+  <h2>Do the sources agree?</h2>
+  <p>The gap-free primary series (central-London reanalysis calibrated to the Heathrow station) sits just above
+  raw reanalysis and above regional Central England Temperature &mdash; all moving together.</p>
+  <figure class="fig"><img loading="lazy" alt="Source cross-check" src="/charts/16_source_crosscheck.png"><figcaption><b>Source cross-check</b> &mdash; Annual mean from the gap-free sources — the primary series (calibrated to Heathrow) sits just above raw central-London ERA5 and above regional Central England Temperature, all moving together. The station calibration itself is validated on matched days (bias −0.02 °C, RMSE 1.08 °C), not via a station annual-mean line, because Heathrow's patchy tmin coverage makes partial-year means unreliable.</figcaption></figure>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><b>Sources:</b> GHCN-Daily (Heathrow) &middot; Open-Meteo ERA5 &middot; Hadley Centre Central England Temperature.
+    <b>Metrics:</b> ETCCDI indices &middot; Met Office heatwave definition &middot; Mann&ndash;Kendall / Sen &middot;
+    Pettitt change-point &middot; Benjamini&ndash;Hochberg FDR &middot; GEV return periods.</p>
+    <p class="muted">Findings independently verified by multiple agents and a Gemini critic before publishing.
+    Study period 1975&ndash;2025. Not affiliated with the Met Office.</p>
+  </div>
+</footer>
+</body></html>

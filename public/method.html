@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Method &middot; London Climate</title>
+<meta name="description" content="Data, methods, verification and honest limits.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+</head><body>
+<header class="topbar">
+  <a class="brand" href="/">London&nbsp;Climate<span>· a 50-year reading</span></a>
+  <nav><a href="/">Overview</a><a href="/averages">Averages</a><a href="/extremes">Extremes</a><a href="/heatwaves">Heatwaves</a><a href="/method" class=on>Method</a></nav>
+</header>
+<main>
+
+<section class="wrap article">
+  <p class="kicker">Method &amp; verification</p>
+  <h1>How this was built &amp; checked</h1>
+  <p>The headline <b>primary series</b> is central-London ERA5 reanalysis <b>quantile-mapped to the Heathrow
+  weather station</b>. Station data has the true extremes (it records the 40.2&deg;C of 2022) but has coverage
+  gaps; raw reanalysis is gap-free but smooths heat spikes (it read that day as 37.9&deg;C). The mapping gives a
+  gap-free record with station-calibrated extremes, and &mdash; being a monotonic per-value transform &mdash;
+  preserves heatwave streaks. It validates against the station at &minus;0.02&deg;C bias and 1.08&deg;C RMSE.</p>
+  <ul class="bullets">
+    <li><b>Sources.</b> Heathrow GHCN-Daily station; central-London &amp; rural Open-Meteo ERA5; Central England Temperature.</li>
+    <li><b>Baseline.</b> A fixed 1961&ndash;1990 calendar-day 90th percentile for the percentile indices &mdash; fixed, so warming is measured against an unchanging yardstick.</li>
+    <li><b>Statistics.</b> OLS (+95% CI), Mann&ndash;Kendall (+Hamed&ndash;Rao autocorrelation), Sen&rsquo;s slope, Pettitt change-point, Benjamini&ndash;Hochberg FDR, and GEV return periods.</li>
+  </ul>
+
+  <div class="method-panel">
+    <p class="kicker">How this was checked</p>
+    <h2>Findings verified before publishing</h2>
+    <ul class="checks"><li><span class="tag ok">verified</span><span><b>Statistics.</b> Every trend number re-derived independently &mdash; mean +0.40, max +1.06, FDR 16/18 &mdash; matched exactly.</span></li><li><span class="tag ok">verified</span><span><b>Heatwaves.</b> Streak detection reconstructed from raw daily data; 1976&rsquo;s 16-day record confirmed.</span></li><li><span class="tag fix">corrected</span><span><b>Extremes.</b> A verifier flagged the GEV tail as an unstable extrapolation &mdash; the framing was rewritten with uncertainty and reconciled to Met Office / attribution figures.</span></li><li><span class="tag fix">corrected</span><span><b>Urban heat.</b> The urban&ndash;rural gap was found inflated by calibration; corrected to the honest ~0.6&deg;C like-for-like figure.</span></li><li><span class="tag fix">corrected</span><span><b>Data bug.</b> A quantile-mapping artifact was corrupting partial-2026 values (42.8&deg;C) &mdash; found and fixed; the 1975&ndash;2025 findings were unaffected.</span></li><li><span class="tag ok">verified</span><span><b>Fact-check.</b> Headline numbers checked against Met Office and World Weather Attribution literature; the core conclusion is endorsed.</span></li></ul>
+  </div>
+
+  <h2>Day vs night</h2>
+  <p>Both days and nights are warming; warm-night frequency has risen sharply. In absolute terms the day&ndash;night
+  range widens slightly (+0.13&deg;C/decade) &mdash; the opposite of the classic global pattern.
+  It appears in the raw station and reanalysis alike, concentrated in recent years, so it is a real regional quirk
+  (a likely mechanism is sunnier recent summers, though this analysis measures only temperature).</p>
+  <figure class="fig"><img loading="lazy" alt="Diurnal temperature range" src="/charts/17_dtr.png"><figcaption><b>Diurnal temperature range</b> &mdash; Mean day–night temperature gap per year. In London's summers, daytime maxima have risen slightly faster than nights, widening the range.</figcaption></figure>
+
+  <h2>How much is the city itself?</h2>
+  <p>London runs warmer than the surrounding countryside, and some of the trend is the city, not the climate. On a
+  like-for-like basis (raw central vs raw rural reanalysis) that urban gap is about 0.6&deg;C and widening only
+  slightly &mdash; so the great majority of the warming is not merely the city heating itself. Percentile indices
+  (TX90p/WSDI), normalised to London&rsquo;s own baseline, still rise strongly regardless.</p>
+  <figure class="fig"><img loading="lazy" alt="Urban vs rural" src="/charts/19_urban_rural.png"><figcaption><b>Urban vs rural</b> &mdash; Annual mean of the London primary series, raw London ERA5, rural ERA5 and Central England. The urban−rural gap (lower panel) is computed like-for-like from raw reanalysis to avoid mixing in the station-calibration uplift.</figcaption></figure>
+
+  <div class="method-panel">
+    <h2>Honest limits</h2>
+    <ul class="bullets">
+      <li><b>An upper-end number.</b> +0.40&deg;C/decade sits above the usual ~0.25&ndash;0.30 quoted for the UK &mdash; a single, urban-influenced, station-calibrated location. Direction and significance are solid; the magnitude is an upper estimate.</li>
+      <li><b>Extreme-value uncertainty.</b> Return-period figures come from small samples with wide error bars, and the earliest 40&deg;C estimate is an extrapolation. The collapse in rarity is the robust part, not the exact years.</li>
+      <li><b>A calibrated series.</b> Quantile mapping assumes the reanalysis-vs-station bias is roughly stationary; raw station and reanalysis are kept alongside for transparency, and headline trends are essentially identical on either.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><b>Sources:</b> GHCN-Daily (Heathrow) &middot; Open-Meteo ERA5 &middot; Hadley Centre Central England Temperature.
+    <b>Metrics:</b> ETCCDI indices &middot; Met Office heatwave definition &middot; Mann&ndash;Kendall / Sen &middot;
+    Pettitt change-point &middot; Benjamini&ndash;Hochberg FDR &middot; GEV return periods.</p>
+    <p class="muted">Findings independently verified by multiple agents and a Gemini critic before publishing.
+    Study period 1975&ndash;2025. Not affiliated with the Met Office.</p>
+  </div>
+</footer>
+</body></html>

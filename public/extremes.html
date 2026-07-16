@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Extremes &middot; London Climate</title>
+<meta name="description" content="London's extreme-heat trends and return periods.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+</head><body>
+<header class="topbar">
+  <a class="brand" href="/">London&nbsp;Climate<span>· a 50-year reading</span></a>
+  <nav><a href="/">Overview</a><a href="/averages">Averages</a><a href="/extremes" class=on>Extremes</a><a href="/heatwaves">Heatwaves</a><a href="/method">Method</a></nav>
+</header>
+<main>
+
+<section class="wrap article">
+  <p class="kicker">Extreme heat</p>
+  <h1>40&deg;C stopped being impossible</h1>
+  <p>The hottest day of the year is warming <b>+1.06&deg;C/decade</b> &mdash; faster than the
+  mean, though noisy (CI +0.58 to +1.54). The change concentrates in the extreme
+  tail: the 99th percentile of daily highs rises +0.83&deg;C/decade versus
+  +0.44&deg;C for the median. (It is <i>not</i> a smooth ladder &mdash; the 90th percentile
+  [+0.43&deg;C] behaves like the median; only the rare 99th tail pulls away.)</p>
+  <figure class="fig"><img loading="lazy" alt="Hottest day each year" src="/charts/02_annual_max.png"><figcaption><b>Hottest day each year</b> &mdash; Annual maximum daily Tmax. The dotted line marks 40 °C; 2022 is the first year to reach it.</figcaption></figure>
+  <h2>Return periods have collapsed</h2>
+  <p>Fit an extreme-value (GEV) model to each year&rsquo;s hottest day and the shift is stark: the 2000&ndash;2025
+  curve sits about 4&deg;C above 1975&ndash;1999 at every return period. London first reached 40&deg;C on 19 July
+  2022 (40.2&deg;C locally; the UK national record that day was 40.3&deg;C at Coningsby, Lincolnshire).</p>
+  <figure class="fig"><img loading="lazy" alt="GEV return-period curves" src="/charts/18_gev_return_periods.png"><figcaption><b>GEV return-period curves</b> &mdash; GEV fits to annual-maximum Tmax. A 40 °C day shifts from vanishingly rare (1975–99) to a decades-scale event (2000–25). Note wide uncertainty: ~25 points per fit, and the early-period tail beyond ~37 °C is extrapolated.</figcaption></figure>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Return period / level</th><th>1975&ndash;1999</th><th>2000&ndash;2025</th></tr></thead>
+    <tbody><tr><td>1-in-10-year hottest day</td><td>34.2&deg;C</td><td>37.1&deg;C</td></tr><tr><td>1-in-50-year hottest day</td><td>36.4&deg;C</td><td>40.2&deg;C</td></tr><tr><td>Return period of 35&deg;C</td><td>~17 yr</td><td>~4 yr</td></tr><tr><td>Return period of 38&deg;C</td><td>~209 yr&dagger;</td><td>~15 yr</td></tr><tr><td>Return period of 40&deg;C</td><td>&#8819;1000 yr&dagger;</td><td>~44 yr&dagger;</td></tr></tbody>
+  </table></div>
+  <p class="note">&dagger; These figures carry <b>wide uncertainty</b>: ~25 annual maxima per fit, and the
+  early-period 38&ndash;40&deg;C values are extrapolations beyond the hottest day actually observed then
+  (36.6&deg;C). Read &ldquo;once in centuries&rdquo; as &ldquo;vanishingly rare,&rdquo; not a precise number.
+  The recent ~1-in-40-year for 40&deg;C is more credible (40&deg;C was actually reached), but still shorter than
+  model-based attribution studies (Met Office &asymp;1-in-100&ndash;300-year; World Weather Attribution
+  &asymp;1-in-1000-year) &mdash; a single-station observational fit leveraged by one outlier gives a shorter tail.
+  The robust conclusion is the <i>collapse</i> in rarity, not the exact years.</p>
+  <h2>The whole distribution, and the tail</h2>
+  <p>It is not only the peaks. Plot every day&rsquo;s maximum by decade and the entire distribution slides right,
+  with the hot tail stretching furthest. Tracking the percentiles year by year shows the same story.</p>
+  <figure class="fig"><img loading="lazy" alt="Percentile trends (tail vs median)" src="/charts/14_percentile_trends.png"><figcaption><b>Percentile trends (tail vs median)</b> &mdash; 10th/50th/90th/99th percentiles of daily Tmax per year. The 99th (hot tail) rises fastest.</figcaption></figure>
+  <figure class="fig"><img loading="lazy" alt="Daily Tmax distribution by decade" src="/charts/03_decade_distribution.png"><figcaption><b>Daily Tmax distribution by decade</b> &mdash; Full distribution of every day's maximum temperature per decade — the whole curve shifts up, and the hot tail lengthens.</figcaption></figure>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><b>Sources:</b> GHCN-Daily (Heathrow) &middot; Open-Meteo ERA5 &middot; Hadley Centre Central England Temperature.
+    <b>Metrics:</b> ETCCDI indices &middot; Met Office heatwave definition &middot; Mann&ndash;Kendall / Sen &middot;
+    Pettitt change-point &middot; Benjamini&ndash;Hochberg FDR &middot; GEV return periods.</p>
+    <p class="muted">Findings independently verified by multiple agents and a Gemini critic before publishing.
+    Study period 1975&ndash;2025. Not affiliated with the Met Office.</p>
+  </div>
+</footer>
+</body></html>
