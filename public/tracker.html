@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tracker &middot; London Climate</title>
+<meta name="description" content="Live tracker: how this year's London temperature compares to the 1940-2025 record.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+</head><body>
+<header class="topbar">
+  <a class="brand" href="/">London&nbsp;Climate<span>· a 50-year reading</span></a>
+  <nav><a href="/">Overview</a><a href="/averages">Averages</a><a href="/extremes">Extremes</a><a href="/heatwaves">Heatwaves</a><a href="/recent">The 2020s</a><a href="/tracker" class=on>Tracker</a><a href="/method">Method</a></nav>
+</header>
+<main>
+
+<section class="wrap article trk">
+  <p class="kicker">Now vs history</p>
+  <h1>Where this year sits</h1>
+  <p>Every previous page is a verdict on the past. This one is live: it drops
+  <b>2026&rsquo;s</b> temperatures onto the shape of the whole 1940&ndash;2025
+  record, so you can see for yourself whether right now is unusual. Pick a measure, a comparison period and a
+  resolution; the shaded band is the historical spread, the dashed line its average, and the red line is this year.</p>
+
+  <div id="trk-headline" class="trk-headline" aria-live="polite"></div>
+
+  <div class="trk-controls"><div class="trk-group"><span class="trk-lab">Measure</span><div class="trk-btns"><button type="button" data-trk="metric" data-val="mean" class=on aria-pressed="true">Mean</button><button type="button" data-trk="metric" data-val="max" aria-pressed="false">Hottest</button><button type="button" data-trk="metric" data-val="min" aria-pressed="false">Coldest</button></div></div><div class="trk-group"><span class="trk-lab">Compare to</span><div class="trk-btns"><button type="button" data-trk="window" data-val="last5" aria-pressed="false">Last 5 yr</button><button type="button" data-trk="window" data-val="last10" aria-pressed="false">Last 10 yr</button><button type="button" data-trk="window" data-val="normals" aria-pressed="false">1991&ndash;2020</button><button type="button" data-trk="window" data-val="full" class=on aria-pressed="true">Full record</button></div></div><div class="trk-group"><span class="trk-lab">Resolution</span><div class="trk-btns"><button type="button" data-trk="gran" data-val="daily" class=on aria-pressed="true">Daily</button><button type="button" data-trk="gran" data-val="weekly" aria-pressed="false">Weekly</button><button type="button" data-trk="gran" data-val="monthly" aria-pressed="false">Monthly</button></div></div><div class="trk-group"><span class="trk-lab">Overlays</span><div class="trk-btns"><button type="button" data-trk="records" data-val="1" aria-pressed="false">Records</button></div></div><div class="trk-group"><span class="trk-lab">&nbsp;</span><div class="trk-btns"><button type="button" data-trk="prev" data-val="1" aria-pressed="false">Last year</button></div></div></div>
+
+  <figure class="trk-figure">
+    <div class="trk-canvas-wrap"><canvas id="trk-canvas" role="img"
+      aria-label="This year's London temperature drawn over the historical range band."></canvas>
+      <div id="trk-tip" class="trk-tip" role="status"></div></div>
+    <figcaption id="trk-meta" class="trk-meta"></figcaption>
+  </figure>
+  <p id="trk-status" class="trk-status"></p>
+  <noscript><p class="note">The interactive tracker needs JavaScript. The rest of the site works without it.</p></noscript>
+
+  <p class="note">The band and lines come from the primary series (central-London ERA5 calibrated to Heathrow),
+  refreshed weekly &mdash; ERA5 lags real time by about five days. &ldquo;Records&rdquo; are the warmest/coldest
+  reading for each calendar point across 1940&ndash;2025; the pre-1979 part of the record is the
+  ERA5 back-extension and carries more uncertainty (see <a href="/recent">The 2020s</a>).</p>
+  <script src="/tracker.js"></script>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><b>Sources:</b> GHCN-Daily (Heathrow) &middot; Open-Meteo ERA5 &middot; Hadley Centre Central England Temperature.
+    <b>Metrics:</b> ETCCDI indices &middot; Met Office heatwave definition &middot; Mann&ndash;Kendall / Sen &middot;
+    Pettitt change-point &middot; Benjamini&ndash;Hochberg FDR &middot; GEV return periods.</p>
+    <p class="muted">Findings independently verified by multiple agents and a Gemini critic before publishing.
+    Study period 1975&ndash;2025. Not affiliated with the Met Office.</p>
+  </div>
+</footer>
+</body></html>

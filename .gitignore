@@ -1,3 +1,6 @@
 node_modules/
 npm-debug.log*
 *.log
+
+# generated weekly by the analysis pipeline (served via bind-mount)
+public/data/
